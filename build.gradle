@@ -27,6 +27,7 @@ dependencies {
     implementation 'org.glassfish.jaxb:jaxb-runtime'
     implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
     implementation 'org.springframework:spring-oxm'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
     compileOnly 'org.projectlombok:lombok:1.18.30'
     annotationProcessor 'org.projectlombok:lombok:1.18.30'
     testCompileOnly 'org.projectlombok:lombok:1.18.30'
