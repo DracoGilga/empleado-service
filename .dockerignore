@@ -1,0 +1,24 @@
+# Build artifacts
+build/
+.gradle/
+out/
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Git
+.git
+.gitignore
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Otros
+README.md
