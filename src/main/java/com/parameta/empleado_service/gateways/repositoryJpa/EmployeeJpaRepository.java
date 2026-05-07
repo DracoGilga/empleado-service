@@ -13,47 +13,47 @@ import java.util.Optional;
 
 public class EmployeeJpaRepository implements EmployeeRepository {
 
-    @PersistenceContext
-    private EntityManager entityManager; 
+	@PersistenceContext
+	private EntityManager entityManager; 
 
-    @Override
-    @Transactional
-    public Employee save(Employee employee) {
-        EmployeePersistenceEntity entity = EmployeePersistenceEntity.builder()
-                .firstName(employee.getFirstName())
-                .lastName(employee.getLastName())
-                .documentType(employee.getDocumentType())
-                .documentNumber(employee.getDocumentNumber())
-                .birthDate(employee.getBirthDate())
-                .bindingDate(employee.getBindingDate())
-                .position(employee.getPosition())
-                .salary(employee.getSalary())
-                .build();
+	@Override
+	@Transactional
+	public Employee save(Employee employee) {
+		EmployeePersistenceEntity entity = EmployeePersistenceEntity.builder()
+				.firstName(employee.getFirstName())
+				.lastName(employee.getLastName())
+				.documentType(employee.getDocumentType())
+				.documentNumber(employee.getDocumentNumber())
+				.birthDate(employee.getBirthDate())
+				.bindingDate(employee.getBindingDate())
+				.position(employee.getPosition())
+				.salary(employee.getSalary())
+				.build();
 
-        entityManager.persist(entity);
-        
-        return employee;
-    }
+		entityManager.persist(entity);
+		
+		return employee;
+	}
 
-    @Override
-    public Optional<Employee> findByDocumentNumber(String documentNumber) {
-        try {
-            TypedQuery<EmployeePersistenceEntity> query = entityManager.createQuery(
-                "SELECT e FROM EmployeePersistenceEntity e WHERE e.documentNumber = :doc", 
-                EmployeePersistenceEntity.class);
-            query.setParameter("doc", documentNumber);
-            
-            EmployeePersistenceEntity entity = query.getSingleResult();
-            
-            return Optional.of(Employee.builder()
-                    .firstName(entity.getFirstName())
-                    .lastName(entity.getLastName())
-                    .documentNumber(entity.getDocumentNumber())
-                    .birthDate(entity.getBirthDate())
-                    .bindingDate(entity.getBindingDate())
-                    .build());
-        } catch (Exception e) {
-            return Optional.empty();
-        }
-    }
+	@Override
+	public Optional<Employee> findByDocumentNumber(String documentNumber) {
+		try {
+			TypedQuery<EmployeePersistenceEntity> query = entityManager.createQuery(
+				"SELECT e FROM EmployeePersistenceEntity e WHERE e.documentNumber = :doc", 
+				EmployeePersistenceEntity.class);
+			query.setParameter("doc", documentNumber);
+			
+			EmployeePersistenceEntity entity = query.getSingleResult();
+			
+			return Optional.of(Employee.builder()
+					.firstName(entity.getFirstName())
+					.lastName(entity.getLastName())
+					.documentNumber(entity.getDocumentNumber())
+					.birthDate(entity.getBirthDate())
+					.bindingDate(entity.getBindingDate())
+					.build());
+		} catch (Exception e) {
+			return Optional.empty();
+		}
+	}
 }

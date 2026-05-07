@@ -12,20 +12,20 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Builder
 public class EmployeePersistenceEntity {
-    
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
 
-    private String firstName;
-    private String lastName;
-    private String documentType;
-    
-    @Column(unique = true)
-    private String documentNumber;
-    
-    private LocalDate birthDate;
-    private LocalDate bindingDate;
-    private String position;
-    private Double salary;
+	private String firstName;
+	private String lastName;
+	private String documentType;
+	
+	@Column(unique = true)
+	private String documentNumber;
+	
+	private LocalDate birthDate;
+	private LocalDate bindingDate;
+	private String position;
+	private Double salary;
 }
