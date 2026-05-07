@@ -38,11 +38,9 @@ class EmployeeJpaRepositoryTest {
 				.salary(3500.0)
 				.build();
 
-		// Act
 		repository.save(employee);
 		testEntityManager.flush(); 
 
-		// Assert
 		EmployeePersistenceEntity entity = testEntityManager.getEntityManager()
 				.createQuery("SELECT e FROM EmployeePersistenceEntity e WHERE e.documentNumber = :doc", EmployeePersistenceEntity.class)
 				.setParameter("doc", "888777")
@@ -56,7 +54,6 @@ class EmployeeJpaRepositoryTest {
 	@Test
 	@DisplayName("Debería encontrar un empleado por su número de documento")
 	void shouldFindEmployeeByDocument() {
-		// Arrange
 		EmployeePersistenceEntity entity = EmployeePersistenceEntity.builder()
 				.firstName("Maria")
 				.lastName("Lopez")
@@ -66,10 +63,8 @@ class EmployeeJpaRepositoryTest {
 				.build();
 		testEntityManager.persistAndFlush(entity);
 
-		// Act
 		Optional<Employee> found = repository.findByDocumentNumber("555444");
 
-		// Assert
 		assertTrue(found.isPresent());
 		assertEquals("Maria", found.get().getFirstName());
 	}
@@ -77,10 +72,8 @@ class EmployeeJpaRepositoryTest {
 	@Test
 	@DisplayName("Debería retornar Optional vacío si el documento no existe")
 	void shouldReturnEmptyWhenDocumentDoesNotExist() {
-		// Act
 		Optional<Employee> found = repository.findByDocumentNumber("non-existent");
 
-		// Assert
 		assertFalse(found.isPresent());
 	}
 }
